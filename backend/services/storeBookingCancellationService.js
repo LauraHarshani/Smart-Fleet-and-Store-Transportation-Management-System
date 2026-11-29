@@ -98,7 +98,7 @@ const cancelStoreBooking = async ({ bookingId, actorId, reason = '' }) => {
 
           if (!remainingBookings.length) {
             trip.status = 'Cancelled';
-            trip.route = '';
+            trip.route = (trip.route || '').trim() || 'Cancelled trip';
             trip.origin = '';
             trip.destination = '';
             trip.load = '0 Units';
